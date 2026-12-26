@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Update Jellyfin
 echo "Updating Jellyfin through repository using apt."
-sudo apt update && sudo apt upgrade jellyfin -y
+sudo apt update && sudo apt install --only-upgrade jellyfin jellyfin-server jellyfin-web
 
 # Prompt user to install aliases
 read -rp "Do you want to install aliases to manage the Jellyfin service? (y/n): " install_aliases
