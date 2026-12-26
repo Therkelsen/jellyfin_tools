@@ -30,7 +30,6 @@ MIN_SIZE_BYTES = 50 * 1024 * 1024  # ignore tiny files (samples, subs, nfo)
 
 
 def scan(root: str):
-    """Yield (Path, os.stat_result) for regular video files under root."""
     root_p = Path(root)
     if not root_p.exists():
         print(f"WARNING: {root_p} does not exist, skipping", file=sys.stderr)
