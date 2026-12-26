@@ -1,0 +1,14 @@
+# Secrets / local config
+.env
+.vscode
+
+# Generated snapshots & exports
+data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# OS / editor clutter
+.DS_Store
