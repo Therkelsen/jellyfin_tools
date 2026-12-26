@@ -2,6 +2,7 @@
 
 import os
 import re
+
 from common import load_dotenv
 from rapidfuzz import fuzz
 
@@ -17,8 +18,6 @@ MEDIA_SUBDIRS = [
 
 MATCH_THRESHOLD = 75  # adjust if needed
 
-
-# --- Normalization ---
 
 def normalize(name):
     name = name.lower()
@@ -41,8 +40,6 @@ def normalize(name):
 
     return name.strip()
 
-
-# --- Folder collection ---
 
 def get_torrent_folders():
     return {
@@ -68,16 +65,12 @@ def get_media_folders():
     return media
 
 
-# --- Candidate filter ---
-
 def is_candidate(a, b):
     words_a = set(a.split())
     words_b = set(b.split())
 
     return len(words_a & words_b) >= 1
 
-
-# --- Matching helpers ---
 
 def has_match(source_norm, target_map):
     for t_norm in target_map.values():
@@ -91,8 +84,6 @@ def has_match(source_norm, target_map):
 
     return False
 
-
-# --- Main ---
 
 def main():
     print("Scanning folders...")
@@ -114,8 +105,6 @@ def main():
     for m_path, m_norm in media.items():
         if not has_match(m_norm, torrents):
             only_media.append(m_path)
-
-    # --- Output ---
 
     print(f"\n=== ONLY IN TORRENTS ({len(only_torrents)}) ===\n")
     for t in only_torrents[:200]:

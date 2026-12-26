@@ -6,12 +6,12 @@ archive="${1:-}"
 
 if [[ -z "$archive" ]]; then
     # Pick the newest timestamped backup in ~/Documents
-    archive=$(ls -1t "$backup_dir"/jellyfin_backup_*.tar.gz 2>/dev/null | head -n 1 || true)
+    archive=$(ls -1t "$backup_dir"/jellyfin_backup_*.tar.zst 2>/dev/null | head -n 1 || true)
 fi
 
 if [[ -z "$archive" || ! -f "$archive" ]]; then
     echo "Error: No backup archive found." >&2
-    echo "Usage: $0 [path/to/jellyfin_backup_YYYYMMDD_HHMMSS.tar.gz]" >&2
+    echo "Usage: $0 [path/to/jellyfin_backup_YYYYMMDD_HHMMSS.tar.zst]" >&2
     exit 1
 fi
 

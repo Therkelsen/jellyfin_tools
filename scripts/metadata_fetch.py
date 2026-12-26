@@ -2,11 +2,10 @@
 
 import json
 import os
-import urllib.parse
-import urllib.request
+import requests
 
 from common import DATA_DIR, get_jellyfin_config
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 JELLYFIN_URL, API_KEY, HEADERS = get_jellyfin_config()
@@ -22,23 +21,22 @@ FIELDS = ",".join([
 ])
 
 
-def api_get(url: str):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def api_get(url: str, params: dict | None = None):
+    r = requests.get(url, headers=HEADERS, params=params, timeout=60)
+    r.raise_for_status()
+    return r.json()
 
 
 def main():
     print(f"Fetching {ITEM_TYPES} from {JELLYFIN_URL}...")
-    params = urllib.parse.urlencode({
+    params = {
         "Recursive": "true",
         "IncludeItemTypes": ITEM_TYPES,
         "Fields": FIELDS,
         "EnableImageTypes": "Primary,Backdrop,Logo,Banner,Thumb,Art,Disc",
         "ImageTypeLimit": "1",
-    })
-    items = api_get(f"{JELLYFIN_URL}/Items?{params}").get("Items", [])
-
+    }
+    items = api_get(f"{JELLYFIN_URL}/Items", params=params).get("Items", [])
 
     print(f"Fetching image dimensions for {len(items)} items...")
     for idx, item in enumerate(items, 1):
@@ -60,7 +58,7 @@ def main():
             print(f"  {idx}/{len(items)}")
 
     payload = {
-        "fetched_at": datetime.now().isoformat(timespec="seconds"),
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "server": JELLYFIN_URL,
         "total_items": len(items),
         "items": items,

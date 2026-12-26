@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+
 import csv
 import json
 import os
 import re
+import sys
 
 from common import DATA_DIR
 from pathlib import Path
@@ -127,6 +129,14 @@ def score_video_resolution(item: dict) -> tuple[float | None, str]:
 
 
 def main():
+    if not INPUT_FILE.is_file():
+        print(
+            f"Error: {INPUT_FILE} not found.\n"
+            "Run metadata_fetch.py first to generate it.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    
     data = json.loads(INPUT_FILE.read_text(encoding="utf-8"))
     rows = []
 
@@ -173,7 +183,6 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
 
-        # --- Pretty ANSI Table (no external packages needed) ---
     RESET = "\033[0m"
     BOLD = "\033[1m"
     DIM = "\033[2m"

@@ -1,22 +1,4 @@
 #!/usr/bin/env python3
-"""
-Investigate hardlink status between a torrents folder and one or more
-media folders.
-
-For each media file, decide whether it shares an inode with any torrent
-file (= hardlinked correctly) or not. For each torrent file, decide
-whether it shares an inode with any media file (= imported via hardlink).
-
-Outputs three lists:
-  1. Media files NOT hardlinked, but a matching file exists in torrents
-     (i.e. it was copied instead of hardlinked - wasted disk space).
-  2. Media files NOT hardlinked and NO matching torrent
-     (orphan in media; original torrent was deleted, or file came in
-     via copy and the source is gone).
-  3. Torrent files NOT present in any media folder by inode
-     (never imported, OR imported as a copy - sub-tagged accordingly).
-"""
-
 from __future__ import annotations
 
 import os
